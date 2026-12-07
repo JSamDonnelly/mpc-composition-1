@@ -32,7 +32,7 @@ input::-moz-range-thumb{box-sizing:border-box;width:44px;height:44px;border-radi
 <input id="seek" type="range" min="0" max="38" step="1" value="0" aria-label="Position in recording" aria-valuetext="0 of 38 seconds">
 <span id="time">0:00 / 0:38</span></div>
 <p id="msg" role="status"></p>
-<audio id="a" src="mpc-jam.m4a" preload="auto"></audio>
+<audio id="a" src="mpc-composition-1.m4a" preload="auto"></audio>
 </main><script>{
 const $=i=>document.getElementById(i),a=$("a"),b=$("play"),s=$("seek"),D=37.65;
 const f=t=>"0:"+String(Math.round(t)).padStart(2,"0");
@@ -43,5 +43,5 @@ s.addEventListener("input",()=>{a.currentTime=Math.min(+s.value,D-.05);draw()});
 a.addEventListener("play",()=>b.textContent="Pause");a.addEventListener("pause",()=>b.textContent="Play");
 a.addEventListener("ended",()=>{a.currentTime=0;draw()});a.addEventListener("timeupdate",draw);a.addEventListener("error",fail);
 // A full local copy keeps seeking reliable even if the host ignores range requests.
-fetch("mpc-jam.m4a").then(r=>r.ok?r.blob():Promise.reject()).then(x=>{if(a.paused&&!a.currentTime)a.src=URL.createObjectURL(x)}).catch(()=>{});
+fetch("mpc-composition-1.m4a").then(r=>r.ok?r.blob():Promise.reject()).then(x=>{if(a.paused&&!a.currentTime)a.src=URL.createObjectURL(x)}).catch(()=>{});
 }</script></body></html>
